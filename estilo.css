@@ -367,3 +367,154 @@ h2 {
     transition: none;
   }
 }
+
+/* ---------- Idioma: «ES | EN» en la barra (lo agrega web.js) ---------- */
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.lang-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  min-width: 40px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+/* ---------- Temporadas (web.js pone data-season en <html>) ---------- */
+
+/* Guirnalda de luces colgando bajo la barra. */
+.topbar .garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 14px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+  pointer-events: none;
+  background: linear-gradient(#2f5d3f, #2f5d3f) center 3px / 100% 1.5px no-repeat;
+}
+
+.topbar .garland i {
+  width: 8px;
+  height: 11px;
+  border-radius: 50% 50% 45% 45%;
+  margin-top: 3px;
+  box-shadow: 0 0 6px currentColor;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.topbar .garland i:nth-child(n + 21) {
+  display: var(--more-bulbs, block);
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Saludo de temporada sobre el título de la portada. */
+.season-greeting {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--soft-text);
+  box-shadow: var(--shadow);
+}
+
+[data-season="navidad"] .season-greeting {
+  color: #a8322a;
+}
+
+/* Nieve (o lo que caiga en la temporada) en la portada. */
+.hero .flakes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero .flakes span {
+  position: absolute;
+  top: -24px;
+  opacity: 0.85;
+  animation: fall linear infinite;
+}
+
+.hero .wrap {
+  position: relative;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(30px, 760px) rotate(200deg);
+  }
+}
+
+/* El logo que se dibuja en la portada, en rojo y verde con estrella. */
+.mark .star {
+  display: none;
+}
+
+[data-season="navidad"] .mark .half {
+  stroke: #c2392f;
+}
+
+[data-season="navidad"] .mark .half.right {
+  stroke: #2e8c58;
+}
+
+[data-season="navidad"] .mark .dot {
+  display: none;
+}
+
+[data-season="navidad"] .mark .star {
+  display: inline;
+  fill: #e8b931;
+}
+
+@media (max-width: 640px) {
+  .topbar .garland {
+    --more-bulbs: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar .garland i,
+  .hero .flakes span {
+    animation: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-season="navidad"] .season-greeting {
+    color: #ff9b8f;
+  }
+}
