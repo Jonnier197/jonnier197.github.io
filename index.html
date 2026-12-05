@@ -894,7 +894,9 @@
         .then((res) => (res.ok ? res.json() : null))
         .then((release) => {
           if (!release || !release.tag_name) return;
-          const version = String(release.tag_name).replace(/^v/, "");
+          // Solo números y puntos: el texto viene de afuera (GitHub) y se pone en la página.
+          const version = String(release.tag_name).replace(/[^0-9.]/g, "");
+          if (!version) return;
           const span = document.querySelector("#version span");
           span.setAttribute("data-en", "Version " + version + " · Android");
           span.textContent = (window.domioLang && window.domioLang() === "en" ? "Version " : "Versión ") + version + " · Android";

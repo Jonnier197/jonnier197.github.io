@@ -263,7 +263,9 @@
         .then((res) => (res.ok ? res.json() : null))
         .then((release) => {
           if (!release || !release.tag_name) return;
-          const version = String(release.tag_name).replace(/^v/, "");
+          // Solo números y puntos: el texto viene de afuera (GitHub) y se pone en la página.
+          const version = String(release.tag_name).replace(/[^0-9.]/g, "");
+          if (!version) return;
           const en = window.domioLang && window.domioLang() === "en";
           const badge = document.getElementById("version");
           badge.innerHTML = '<span data-en="Version ' + version + ' · Android">' +
